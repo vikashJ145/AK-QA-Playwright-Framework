@@ -1,0 +1,13 @@
+{
+  "name": "playwright-pom-assignment",
+  "version": "1.0.0",
+  "description": "Playwright POM sample assignment (JS) - contains 4 UI tests and 3 API tests.",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright test --reporter=list && npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}
