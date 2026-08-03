@@ -8,6 +8,18 @@
     "test:report": "playwright test --reporter=list && npx playwright show-report"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "@playwright/test": "^1.62.1"
   }
+=======
+    "@playwright/test": "^1.55.0"
+  },
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+>>>>>>> e138d20cc91a642ac28153c98dfca715355c589c
 }

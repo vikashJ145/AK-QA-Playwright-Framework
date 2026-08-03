@@ -1,25 +1,26 @@
 class BasePage {
 
-    constructor(page){
+
+
+    constructor(page) {
         this.page = page;
     }
 
-    async goto(url){
+    async navigate(url) {
         await this.page.goto(url);
     }
 
-    async click(locator){
-        await this.page.locator(locator).click();
+    async click(locator) {
+        await this.page.click(locator);
     }
 
-    async type(locator, text){
-        await this.page.locator(locator).fill(text);
+    async fill(locator, value) {
+        await this.page.fill(locator, value);
     }
 
-    async select(locator, value){
-        await this.page.locator(locator).selectOption(value);
+    async getText(locator) {
+        return await this.page.textContent(locator);
     }
-
 }
 
 module.exports = BasePage;
