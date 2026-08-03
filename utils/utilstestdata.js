@@ -1,29 +1,37 @@
-const random=Math.floor(Math.random()*100000);
+const random = Math.floor(Math.random() * 100000);
 
-module.exports={
+module.exports = {
 
-name:"Ayush",
+    name: "Ayush",
 
-email:`ayush${random}@gmail.com`,
+    email: `ayush${random}@gmail.com`,
 
-password:"Ayush@123",
+    password: "Ayush@123",
 
-firstName:"Ayush",
+    day: "10",
 
-lastName:"Kushwah",
+    month: "5",
 
-company:"ABC Pvt Ltd",
+    year: "1999",
 
-address:"Indore",
+    firstName: "Ayush",
 
-country:"India",
+    lastName: "Kushwah",
 
-state:"Madhya Pradesh",
+    company: "ABC Pvt Ltd",
 
-city:"Indore",
+    address1: "Indore",
 
-zipcode:"452001",
+    address2: "Vijay Nagar",
 
-mobile:"9876543210"
+    country: "India",
 
-}
+    state: "Madhya Pradesh",
+
+    city: "Indore",
+
+    zipcode: "452001",
+
+    mobileNumber: "9876543210"
+
+};

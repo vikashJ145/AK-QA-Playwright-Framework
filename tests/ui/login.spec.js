@@ -1,26 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const LoginPage = require('../../pages/LoginPage');
-<<<<<<< HEAD
-
-test('Automation Exercise Login', async ({ page }) => {
-
-    const login = new LoginPage(page);
-
-    await login.openWebsite();
-
-
-    await login.login(
-         "ayushkushwahak123@gmail.com",
-        "Ayush@123"
-    );
-
-    await expect(
-        page.locator('text=Logged in as')
-    ).toBeVisible();
-
-=======
-const { writeJson } = require('../../utils/fsHelper');
-const { generateEmail } = require('../../utils/emailHelper'); 
+const LoginPage = require('../../pages/LoginPage'); 
 
 test('UI-01 | Login with auto generated email', async ({ page }) => {
 
@@ -50,5 +29,4 @@ test('UI-01 | Login with auto generated email', async ({ page }) => {
     result: errorMsg.trim(),
     timestamp: Date.now()
   });
->>>>>>> e138d20cc91a642ac28153c98dfca715355c589c
 });
