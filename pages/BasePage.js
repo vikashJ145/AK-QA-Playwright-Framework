@@ -1,4 +1,5 @@
 class BasePage {
+
     constructor(page) {
         this.page = page;
     }
@@ -12,6 +13,10 @@ class BasePage {
     }
 
     async fill(locator, value) {
+        await this.page.fill(locator, value);
+    }
+
+    async type(locator, value) {
         await this.page.fill(locator, value);
     }
 

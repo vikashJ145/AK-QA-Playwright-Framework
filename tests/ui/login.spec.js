@@ -1,7 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const LoginPage = require('../../pages/LoginPage');
-const { writeJson } = require('../../utils/fsHelper');
-const { generateEmail } = require('../../utils/emailHelper'); 
+const LoginPage = require('../../pages/LoginPage'); 
 
 test('UI-01 | Login with auto generated email', async ({ page }) => {
 
