@@ -1,10 +1,6 @@
 {
   "parallel": true,
-<<<<<<< HEAD
   "headed": false,
-=======
-  "headed": true,
->>>>>>> e138d20cc91a642ac28153c98dfca715355c589c
   "api": {
     "uploadEndpoint": "https://v2.convertapi.com/upload",
     "convertApiSecretEnvVar": "CONVERT_API_SECRET",
