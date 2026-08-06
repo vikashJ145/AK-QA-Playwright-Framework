@@ -71,12 +71,22 @@ class SignupPage extends BasePage {
     }
 
     async continue() {
-        await this.click(this.continueButton);
-    }
+    await this.page.locator(this.continueButton).waitFor({
+        state: 'visible'
+    });
+
+    await this.page.locator(this.continueButton).click({
+        force: true
+    });
+}
 
     async deleteAccount() {
-        await this.click(this.deleteAccountButton);
-    }
+    await this.page.locator(this.deleteAccountButton).waitFor();
+
+    await this.page.locator(this.deleteAccountButton).click({
+        force: true
+    });
+}
 }
 
 module.exports = SignupPage;
