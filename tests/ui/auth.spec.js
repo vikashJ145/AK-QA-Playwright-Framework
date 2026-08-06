@@ -16,15 +16,17 @@ test("Create Login Delete Account", async ({ page }) => {
     await login.signup(data.name, data.email);
 
     // Fill Registration Form
-    await signup.fill(data);
+    await signup.fillAccountInformation(data);
+    await signup.fillAddressDetails(data);
+    await signup.createAccount();
 
     // Verify Account Created
     await expect(
-        page.getByRole('heading', { name: 'Account Created!' })
+        page.getByRole("heading", { name: "Account Created!" })
     ).toBeVisible();
 
     // Click Continue
-    await page.locator('a[data-qa="continue-button"]').click();
+    await signup.continue();
 
     // Verify Logged In User
     await expect(
@@ -32,11 +34,10 @@ test("Create Login Delete Account", async ({ page }) => {
     ).toBeVisible();
 
     // Delete Account
-    await page.locator('a[href="/delete_account"]').click();
+    await signup.deleteAccount();
 
     // Verify Account Deleted
     await expect(
-        page.getByRole('heading', { name: 'Account Deleted!' })
+        page.getByRole("heading", { name: "Account Deleted!" })
     ).toBeVisible();
-
 });

@@ -9,5 +9,12 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1"
-  }
+  },
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

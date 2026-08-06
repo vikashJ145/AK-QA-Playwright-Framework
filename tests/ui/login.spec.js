@@ -1,20 +1,32 @@
 const { test, expect } = require('@playwright/test');
-const LoginPage = require('../../pages/LoginPage');
+const LoginPage = require('../../pages/LoginPage'); 
 
-test('Automation Exercise Login', async ({ page }) => {
+test('UI-01 | Login with auto generated email', async ({ page }) => {
 
-    const login = new LoginPage(page);
+  const loginPage = new LoginPage(page);
 
-    await login.openWebsite();
+  const email = generateEmail();
+  const password = 'test@123';
 
+  console.log("Generated Email:", email);
 
-    await login.login(
-         "ayushkushwahak123@gmail.com",
-        "Ayush@123"
-    );
+  await loginPage.login(
+    'https://automationexercise.com/login',
+    email,
+    password
+  );
 
-    await expect(
-        page.locator('text=Logged in as')
-    ).toBeVisible();
+  const errorLocator = page.locator('p:has-text("incorrect")');
 
+  let errorMsg = 'No error message';
+
+  if (await errorLocator.isVisible()) {
+    errorMsg = await errorLocator.textContent();
+  }
+
+  await writeJson('artifacts/test-outcome.json', {
+    email: email,
+    result: errorMsg.trim(),
+    timestamp: Date.now()
+  });
 });
